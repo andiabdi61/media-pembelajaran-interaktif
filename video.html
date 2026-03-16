@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Pembelajaran Anak</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #ff6b35;
+        --secondary: #f7931e;
+        --accent: #ffc107;
+        --dark: #2c3e50;
+        --light: #ecf0f1;
+        --success: #27ae60;
+        --purple: #8e44ad;
+        --blue: #3498db;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Animated Background */
+      .animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .floating-shapes {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+      }
+
+      .shape {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.1;
+        animation: float 20s infinite ease-in-out;
+      }
+
+      .shape-1 {
+        width: 200px;
+        height: 200px;
+        background: var(--primary);
+        top: 10%;
+        left: 10%;
+        animation-delay: 0s;
+      }
+
+      .shape-2 {
+        width: 150px;
+        height: 150px;
+        background: var(--secondary);
+        top: 70%;
+        right: 10%;
+        animation-delay: 5s;
+      }
+
+      .shape-3 {
+        width: 100px;
+        height: 100px;
+        background: var(--accent);
+        bottom: 10%;
+        left: 30%;
+        animation-delay: 10s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        25% {
+          transform: translateY(-20px) rotate(90deg);
+        }
+        50% {
+          transform: translateY(10px) rotate(180deg);
+        }
+        75% {
+          transform: translateY(-15px) rotate(270deg);
+        }
+      }
+
+      /* Header */
+      .header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 20px 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        animation: slideDown 0.5s ease;
+      }
+
+      .header-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--primary);
+      }
+
+      .logo i {
+        font-size: 2rem;
+        animation: bounce 2s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .nav-buttons {
+        display: flex;
+        gap: 15px;
+      }
+
+      .nav-btn {
+        padding: 10px 20px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+      }
+
+      /* Main Container */
+      .main-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      /* Video Selection Screen */
+      .video-selection {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+        animation: fadeInUp 0.8s ease;
+      }
+
+      .video-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .video-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .video-thumbnail {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+      }
+
+      .video-thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .video-card:hover .video-thumbnail img {
+        transform: scale(1.1);
+      }
+
+      .play-overlay {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 70px;
+        height: 70px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+      }
+
+      .video-card:hover .play-overlay {
+        background: var(--primary);
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+
+      .play-overlay i {
+        font-size: 30px;
+        color: var(--primary);
+        transition: color 0.3s ease;
+      }
+
+      .video-card:hover .play-overlay i {
+        color: white;
+      }
+
+      .video-duration {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 0.9rem;
+      }
+
+      .video-info {
+        padding: 20px;
+      }
+
+      .video-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 10px;
+      }
+
+      .video-description {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+
+      .video-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .video-category {
+        display: inline-block;
+        padding: 5px 15px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        border-radius: 15px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .video-views {
+        color: #999;
+        font-size: 0.9rem;
+      }
+
+      /* Video Player Screen */
+      .video-player-container {
+        display: none;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        animation: fadeIn 0.5s ease;
+      }
+
+      .video-player-wrapper {
+        position: relative;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+        background: #000;
+      }
+
+      .video-player {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      .video-controls {
+        padding: 20px;
+        background: white;
+      }
+
+      .video-info-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 20px;
+      }
+
+      .video-info-title {
+        flex: 1;
+      }
+
+      .video-info-title h2 {
+        font-size: 1.5rem;
+        color: var(--dark);
+        margin-bottom: 10px;
+      }
+
+      .video-info-stats {
+        display: flex;
+        gap: 20px;
+        color: #666;
+        font-size: 0.9rem;
+      }
+
+      .video-actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .action-btn {
+        padding: 8px 16px;
+        background: var(--light);
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-weight: 600;
+      }
+
+      .action-btn:hover {
+        background: var(--primary);
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      .action-btn.liked {
+        background: var(--primary);
+        color: white;
+      }
+
+      /* Interactive Quiz Section */
+      .quiz-section {
+        margin-top: 30px;
+        padding: 20px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        border-radius: 15px;
+      }
+
+      .quiz-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .quiz-header h3 {
+        font-size: 1.3rem;
+        color: var(--dark);
+      }
+
+      .quiz-question {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .quiz-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+      }
+
+      .quiz-option {
+        padding: 15px;
+        background: white;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+        font-weight: 600;
+      }
+
+      .quiz-option:hover {
+        border-color: var(--primary);
+        background: var(--light);
+        transform: translateY(-2px);
+      }
+
+      .quiz-option.correct {
+        background: var(--success);
+        color: white;
+        border-color: var(--success);
+      }
+
+      .quiz-option.wrong {
+        background: #e74c3c;
+        color: white;
+        border-color: #e74c3c;
+      }
+
+      .quiz-feedback {
+        margin-top: 20px;
+        padding: 15px;
+        background: white;
+        border-radius: 10px;
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+
+      .quiz-feedback.show {
+        display: block;
+      }
+
+      .quiz-feedback.success {
+        border-left: 4px solid var(--success);
+      }
+
+      .quiz-feedback.error {
+        border-left: 4px solid #e74c3c;
+      }
+
+      /* Related Videos */
+      .related-videos {
+        margin-top: 40px;
+      }
+
+      .related-videos h3 {
+        font-size: 1.5rem;
+        color: var(--dark);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .related-item {
+        display: flex;
+        gap: 15px;
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .related-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .related-thumbnail {
+        width: 120px;
+        height: 70px;
+        border-radius: 8px;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .related-thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .related-info {
+        flex: 1;
+      }
+
+      .related-title {
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 5px;
+        font-size: 0.95rem;
+      }
+
+      .related-meta {
+        color: #666;
+        font-size: 0.85rem;
+      }
+
+      /* Back Button */
+      .back-button {
+        position: fixed;
+        bottom: 30px;
+        left: 30px;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+        transition: all 0.3s ease;
+        z-index: 1000;
+      }
+
+      .back-button:hover {
+        transform: scale(1.1) rotate(-5deg);
+      }
+
+      /* Animations */
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .video-selection {
+          grid-template-columns: 1fr;
+        }
+
+        .video-info-header {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .quiz-options {
+          grid-template-columns: 1fr;
+        }
+
+        .related-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .back-button {
+          bottom: 20px;
+          left: 20px;
+          width: 50px;
+          height: 50px;
+        }
+      }
+
+      /* Loading Animation */
+      .loading-spinner {
+        display: none;
+        width: 50px;
+        height: 50px;
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid var(--primary);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 50px auto;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Progress Bar */
+      .video-progress {
+        margin-top: 20px;
+        padding: 15px;
+        background: white;
+        border-radius: 10px;
+      }
+
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      .progress-bar {
+        height: 10px;
+        background: #e0e0e0;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        border-radius: 5px;
+        transition: width 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .progress-fill::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        animation: shimmer 2s infinite;
+      }
+
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-play-circle"></i>
+          <span>Video Pembelajaran Bugis</span>
+        </div>
+        <div class="nav-buttons">
+          <a href="index.html" class="nav-btn">
+            <i class="fas fa-home"></i>
+            Beranda
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+      <!-- Video Selection Screen -->
+      <section class="video-selection" id="videoSelection">
+        <!-- Video Card 1: Mengenal Huruf -->
+        <div class="video-card" onclick="playVideo('huruf')">
+          <div class="video-thumbnail">
+            <img src="asset/img/bg-abc.jpeg" alt="Mengenal Huruf Bugis" />
+            <div class="play-overlay">
+              <i class="fas fa-play"></i>
+            </div>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">Mengenal Huruf</h3>
+            <p class="video-description">
+              Belajar mengenal huruf-huruf dengan cara yang menyenangkan dan
+              interaktif!
+            </p>
+            <div class="video-meta">
+              <span class="video-category">Pendidikan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Card 2: Mengenal Angka -->
+        <div class="video-card" onclick="playVideo('angka')">
+          <div class="video-thumbnail">
+            <img src="asset/img/logo1.jpeg" alt="Mengenal Angka Bugis" />
+            <div class="play-overlay">
+              <i class="fas fa-play"></i>
+            </div>
+            <span class="video-duration">4:45</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">Mengenal Angka</h3>
+            <p class="video-description">
+              Ayo belajar menghitung dengan angka-angka yang seru!
+            </p>
+            <div class="video-meta">
+              <span class="video-category">Pendidikan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Card 3: Budaya Ma'patabe' -->
+        <div class="video-card" onclick="playVideo('matabe')">
+          <div class="video-thumbnail">
+            <img src="asset/img/maxresdefault.jpg" alt="Budaya Ma'patabe'" />
+            <div class="play-overlay">
+              <i class="fas fa-play"></i>
+            </div>
+            <span class="video-duration">6:15</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">Budaya Ma'patabe' Anak Bugis</h3>
+            <p class="video-description">
+              Mengenal lebih dalam tentang sopan santun dan adat Ma'patabe'
+              dalam budaya Bugis.
+            </p>
+            <div class="video-meta">
+              <span class="video-category">Budaya</span>
+              <span class="video-views"> </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Video Player Screen -->
+      <section class="video-player-container" id="videoPlayerContainer">
+        <div class="video-player-wrapper">
+          <iframe class="video-player" id="videoPlayer" src="" allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="video-controls">
+          <div class="video-info-header">
+            <div class="video-info-title">
+              <h2 id="videoTitle">Judul Video</h2>
+              <div class="video-info-stats">
+                <span
+                  ><i class="fas fa-eye"></i>
+                  <span id="viewCount">0</span></span
+                >
+              </div>
+            </div>
+            <div class="video-actions"></div>
+          </div>
+
+          <!-- Video Progress -->
+        </div>
+      </section>
+
+      <!-- Loading Spinner -->
+      <div class="loading-spinner" id="loadingSpinner"></div>
+    </main>
+
+    <!-- Back Button -->
+    <div
+      class="back-button"
+      id="backButton"
+      style="display: none"
+      onclick="backToSelection()"
+    >
+      <i class="fas fa-arrow-left"></i>
+    </div>
+
+    <script>
+      // Video Data
+      const videoData = {
+        huruf: {
+          title: "Mengenal Huruf",
+          videoUrl: "asset/video/abc.mp4",
+          duration: "5:30",
+          views: "SUMBER VIDEO DI ATAS SAYA AMBIL DARI CHANNEL YOUTUBE BALITA",
+          description: "Video pembelajaran huruf Lontara Bugis",
+          quiz: {
+            question:
+              "Huruf 'A' dalam aksara Lontara Bugis ditulis seperti apa?",
+            options: ["꤀", "ꤰ", "꤮", "ꤶ"],
+            correct: 0,
+            feedback: "Benar! Huruf 'A' dalam Lontara Bugis ditulis sebagai ꤀",
+          },
+        },
+        angka: {
+          title: "Mengenal Angka",
+          videoUrl: "asset/video/angka.mp4",
+          duration: "SUMBER VIDEO DI ATAS SAYA AMBIL DARI CHANNEL YOUTUBE",
+          views: "SUMBER VIDEO DI ATAS SAYA AMBIL DARI CHANNEL YOUTUBE babyou",
+          description: "Video pembelajaran angka dalam bahasa Bugis",
+          quiz: {
+            question: "Bagaimana mengatakan 'tiga' dalam bahasa Bugis?",
+            options: ["Sattu", "Dua", "Telleru", "Eppa"],
+            correct: 2,
+            feedback: "Benar! 'Tiga' dalam bahasa Bugis adalah 'Telleru'",
+          },
+        },
+        matabe: {
+          title: "Budaya Ma'patabe' Anak Bugis",
+          videoUrl: "asset/video/tabe.mp4",
+          duration: "6:15",
+          views:
+            "SUMBER VIDEO DI ATAS SAYA AMBIL DARI CHANNEL YOUTUBE Asro Media Official",
+          description: "Video tentang budaya Ma'patabe'",
+          quiz: {
+            question: "Apa arti dari 'Ma'patabe'?",
+            options: [
+              "Bermain",
+              "Makan bersama",
+              "Sopan santun kepada orang tua",
+              "Tidur siang",
+            ],
+            correct: 2,
+            feedback:
+              "Benar! Ma'patabe' adalah sikap sopan santun kepada orang yang lebih tua",
+          },
+        },
+      };
+
+      // Related Videos Data
+      const relatedVideosData = [
+        {
+          title: "Sejarah Aksara Lontara",
+          thumbnail: "https://picsum.photos/seed/lontara-history/200/120.jpg",
+          duration: "3:45",
+          views: "560",
+        },
+        {
+          title: "Percakapan Dasar Bugis",
+          thumbnail:
+            "https://picsum.photos/seed/bugis-conversation/200/120.jpg",
+          duration: "4:20",
+          views: "890",
+        },
+        {
+          title: "Tari Tradisional Bugis",
+          thumbnail: "https://picsum.photos/seed/bugis-dance/200/120.jpg",
+          duration: "5:10",
+          views: "1.1K",
+        },
+        {
+          title: "Pakaian Adat Bugis",
+          thumbnail: "https://picsum.photos/seed/bugis-clothes/200/120.jpg",
+          duration: "3:30",
+          views: "720",
+        },
+      ];
+
+      // State
+      let currentVideo = null;
+      let isLiked = false;
+      let videoProgress = 0;
+      let progressInterval = null;
+
+      // Play Video
+      function playVideo(videoType) {
+        currentVideo = videoData[videoType];
+
+        // Show loading
+        document.getElementById("loadingSpinner").style.display = "block";
+
+        // Hide selection, show player
+        setTimeout(() => {
+          document.getElementById("videoSelection").style.display = "none";
+          document.getElementById("videoPlayerContainer").style.display =
+            "block";
+          document.getElementById("backButton").style.display = "flex";
+
+          // Update video player
+          const player = document.getElementById("videoPlayer");
+          player.src = currentVideo.videoUrl;
+
+          // Update video info
+          document.getElementById("videoTitle").textContent =
+            currentVideo.title;
+          document.getElementById("viewCount").textContent = currentVideo.views;
+          document.getElementById("videoDuration").textContent =
+            currentVideo.duration;
+          document.getElementById("uploadDate").textContent =
+            new Date().toLocaleDateString("id-ID");
+
+          // Reset progress
+          videoProgress = 0;
+          updateProgress();
+
+          // Start progress simulation
+          startProgressSimulation();
+
+          // Load related videos
+          loadRelatedVideos();
+
+          // Hide loading
+          document.getElementById("loadingSpinner").style.display = "none";
+
+          // Scroll to top
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 500);
+      }
+
+      // Back to Selection
+      function backToSelection() {
+        // Stop progress
+        stopProgressSimulation();
+
+        // Hide player, show selection
+        document.getElementById("videoPlayerContainer").style.display = "none";
+        document.getElementById("videoSelection").style.display = "grid";
+        document.getElementById("backButton").style.display = "none";
+
+        // Reset video player
+        document.getElementById("videoPlayer").src = "";
+
+        // Reset quiz
+        document.getElementById("quizQuestion").textContent =
+          "Pertanyaan akan muncul di sini setelah video selesai!";
+        document.getElementById("quizOptions").innerHTML = "";
+        document.getElementById("quizFeedback").classList.remove("show");
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Toggle Like
+      function toggleLike() {
+        isLiked = !isLiked;
+        const likeBtn = document.getElementById("likeBtn");
+        const likeCount = document.getElementById("likeCount");
+
+        if (isLiked) {
+          likeBtn.classList.add("liked");
+          likeCount.textContent = parseInt(likeCount.textContent) + 1;
+        } else {
+          likeBtn.classList.remove("liked");
+          likeCount.textContent = parseInt(likeCount.textContent) - 1;
+        }
+      }
+
+      // Share Video
+      function shareVideo() {
+        if (navigator.share) {
+          navigator.share({
+            title: currentVideo.title,
+            text: `Tonton video menarik tentang ${currentVideo.title}`,
+            url: window.location.href,
+          });
+        } else {
+          // Fallback: Copy to clipboard
+          const dummy = document.createElement("input");
+          document.body.appendChild(dummy);
+          dummy.value = window.location.href;
+          dummy.select();
+          document.execCommand("copy");
+          document.body.removeChild(dummy);
+
+          // Show notification
+          showNotification("Link video disalin!");
+        }
+      }
+
+      // Download Video
+      function downloadVideo() {
+        showNotification("Fitur download akan segera tersedia!");
+      }
+
+      // Show Notification
+      function showNotification(message) {
+        const notification = document.createElement("div");
+        notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideInRight 0.5s ease;
+            `;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          notification.style.animation = "slideOutRight 0.5s ease";
+          setTimeout(() => {
+            document.body.removeChild(notification);
+          }, 500);
+        }, 3000);
+      }
+
+      // Progress Simulation
+      function startProgressSimulation() {
+        progressInterval = setInterval(() => {
+          if (videoProgress < 100) {
+            videoProgress += 1;
+            updateProgress();
+
+            // Show quiz when video is "finished"
+            if (videoProgress === 100) {
+              showQuiz();
+            }
+          } else {
+            stopProgressSimulation();
+          }
+        }, 300); // Simulate 5 minutes video
+      }
+
+      function stopProgressSimulation() {
+        if (progressInterval) {
+          clearInterval(progressInterval);
+          progressInterval = null;
+        }
+      }
+
+      function updateProgress() {
+        document.getElementById("progressFill").style.width =
+          `${videoProgress}%`;
+        document.getElementById("progressPercent").textContent =
+          `${videoProgress}%`;
+      }
+
+      // Show Quiz
+      function showQuiz() {
+        if (!currentVideo) return;
+
+        const quiz = currentVideo.quiz;
+        document.getElementById("quizQuestion").textContent = quiz.question;
+
+        const optionsContainer = document.getElementById("quizOptions");
+        optionsContainer.innerHTML = "";
+
+        quiz.options.forEach((option, index) => {
+          const optionDiv = document.createElement("div");
+          optionDiv.className = "quiz-option";
+          optionDiv.textContent = option;
+          optionDiv.onclick = () => checkAnswer(index);
+          optionsContainer.appendChild(optionDiv);
+        });
+      }
+
+      // Check Answer
+      function checkAnswer(selectedIndex) {
+        const quiz = currentVideo.quiz;
+        const options = document.querySelectorAll(".quiz-option");
+        const feedback = document.getElementById("quizFeedback");
+        const feedbackText = document.getElementById("feedbackText");
+
+        // Disable all options
+        options.forEach((option) => {
+          option.style.pointerEvents = "none";
+        });
+
+        if (selectedIndex === quiz.correct) {
+          options[selectedIndex].classList.add("correct");
+          feedback.className = "quiz-feedback success show";
+          feedbackText.textContent = quiz.feedback + " 🎉";
+        } else {
+          options[selectedIndex].classList.add("wrong");
+          options[quiz.correct].classList.add("correct");
+          feedback.className = "quiz-feedback error show";
+          feedbackText.textContent = "Coba lagi! " + quiz.feedback;
+        }
+      }
+
+      // Load Related Videos
+      function loadRelatedVideos() {
+        const container = document.getElementById("relatedVideos");
+        container.innerHTML = "";
+
+        relatedVideosData.forEach((video) => {
+          const videoDiv = document.createElement("div");
+          videoDiv.className = "related-item";
+          videoDiv.innerHTML = `
+                    <div class="related-thumbnail">
+                        <img src="${video.thumbnail}" alt="${video.title}">
+                    </div>
+                    <div class="related-info">
+                        <div class="related-title">${video.title}</div>
+                        <div class="related-meta">
+                            <span>${video.views} views</span> • 
+                            <span>${video.duration}</span>
+                        </div>
+                    </div>
+                `;
+          videoDiv.onclick = () => {
+            showNotification("Video akan segera tersedia!");
+          };
+          container.appendChild(videoDiv);
+        });
+      }
+
+      // Add CSS animations
+      const style = document.createElement("style");
+      style.textContent = `
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOutRight {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+      document.head.appendChild(style);
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", () => {
+        // Add entrance animations
+        const cards = document.querySelectorAll(".video-card");
+        cards.forEach((card, index) => {
+          card.style.animation = `fadeInUp 0.5s ease ${index * 0.1}s both`;
+        });
+      });
+    </script>
+  </body>
+</html>
