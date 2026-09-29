@@ -747,29 +747,142 @@
         color: var(--coral);
         margin-bottom: 8px;
       }
+      .word-examples-wrap {
+        margin-top: 24px;
+        border-top: 2px dashed #f0e2cf;
+        padding-top: 20px;
+      }
+      .word-examples-title {
+        font-weight: 800;
+        font-size: 1.05rem;
+        color: #b09a7d;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 14px;
+      }
       .word-examples {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .word-card {
+        --wc-accent: var(--coral);
+        background: #fff;
+        border: 3px solid #f3e7d6;
+        border-radius: 24px;
+        padding: 24px 16px 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 3px 12px var(--shadow);
+      }
+      .word-card:nth-child(6n + 1) {
+        --wc-accent: var(--coral);
+      }
+      .word-card:nth-child(6n + 2) {
+        --wc-accent: var(--sky);
+      }
+      .word-card:nth-child(6n + 3) {
+        --wc-accent: var(--mint);
+      }
+      .word-card:nth-child(6n + 4) {
+        --wc-accent: var(--purple);
+      }
+      .word-card:nth-child(6n + 5) {
+        --wc-accent: var(--peach);
+      }
+      .word-card:nth-child(6n + 6) {
+        --wc-accent: var(--teal);
+      }
+      .word-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--wc-accent);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.13);
+      }
+      .wc-emoji {
+        font-size: 4rem;
+        line-height: 1.1;
+        display: block;
+      }
+      .wc-word {
+        font-family: "Baloo 2", cursive;
+        font-size: 1.9rem;
+        font-weight: 800;
+        color: var(--text);
+        margin-top: 6px;
+      }
+      .wc-syl-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 12px;
+        justify-content: center;
+        gap: 8px;
+        margin: 14px 0 16px;
       }
-      .word-chip {
-        background: var(--bg);
+      .syl-pill {
+        background: #f4f4f4;
+        border: 2px solid #e8e8e8;
         border-radius: 50px;
-        padding: 8px 18px;
-        font-weight: 700;
-        font-size: 1rem;
+        padding: 9px 18px;
+        font-weight: 800;
+        font-size: 1.05rem;
+        color: #666;
         cursor: pointer;
-        border: 2px solid transparent;
-        transition: all 0.2s;
-        display: flex;
-        align-items: center;
-        gap: 6px;
+        transition: all 0.15s;
+        user-select: none;
       }
-      .word-chip:hover {
-        background: var(--sun);
-        border-color: var(--peach);
-        transform: scale(1.04);
+      .syl-pill:hover {
+        border-color: var(--wc-accent);
+        color: var(--text);
+      }
+      .syl-pill.active {
+        background: var(--wc-accent);
+        border-color: var(--wc-accent);
+        color: #fff;
+        transform: scale(1.16);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        animation: sylPop 0.3s ease;
+      }
+      @keyframes sylPop {
+        0% {
+          transform: scale(0.7);
+        }
+        60% {
+          transform: scale(1.28);
+        }
+        100% {
+          transform: scale(1.16);
+        }
+      }
+      .wc-speak-btn {
+        width: 100%;
+        background: #f9f5ef;
+        border: 2px solid #eee3d3;
+        border-radius: 50px;
+        padding: 13px 16px;
+        font-size: 1rem;
+        font-weight: 800;
+        color: #a08e76;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .wc-speak-btn:hover {
+        background: var(--wc-accent);
+        border-color: var(--wc-accent);
+        color: #fff;
+      }
+      .word-card.speaking {
+        border-color: var(--wc-accent);
+        animation: cardGlow 0.6s ease infinite alternate;
+      }
+      @keyframes cardGlow {
+        from {
+          box-shadow: 0 3px 12px var(--shadow);
+        }
+        to {
+          box-shadow:
+            0 0 0 3px var(--wc-accent),
+            0 8px 20px rgba(0, 0, 0, 0.16);
+        }
       }
       .svg-trace-area {
         margin-top: 16px;
@@ -1737,6 +1850,18 @@
         }
       }
 
+      @media (max-width: 768px) {
+        .word-examples {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 560px) {
+        .word-examples {
+          grid-template-columns: 1fr;
+        }
+      }
+
       @media (max-width: 480px) {
         .alphabet-grid {
           grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
@@ -1758,6 +1883,24 @@
         }
         .hitung-options {
           grid-template-columns: repeat(4, 1fr);
+        }
+        .word-examples {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        .wc-emoji {
+          font-size: 4.5rem;
+        }
+        .wc-word {
+          font-size: 2.1rem;
+        }
+        .syl-pill {
+          font-size: 1.1rem;
+          padding: 10px 20px;
+        }
+        .wc-speak-btn {
+          font-size: 1.05rem;
+          padding: 14px 16px;
         }
       }
     </style>
@@ -1868,7 +2011,6 @@
                   id="detail-desc"
                   style="color: #666; font-size: 0.95rem; line-height: 1.6"
                 ></p>
-                <div class="word-examples" id="word-examples"></div>
                 <button
                   class="sound-btn"
                   id="main-speak-btn"
@@ -1877,6 +2019,12 @@
                   🔊 <span>Dengar Pengucapan</span>
                 </button>
               </div>
+            </div>
+            <div class="word-examples-wrap">
+              <h4 class="word-examples-title" id="word-examples-title">
+                🎧 6 Kata yang Dimulai dengan Huruf A
+              </h4>
+              <div class="word-examples" id="word-examples"></div>
             </div>
             <div class="svg-trace-area">
               <h4>✍️ Animasi Penulisan Huruf</h4>
@@ -2156,209 +2304,287 @@
         A: {
           desc: "Huruf A adalah huruf pertama dalam abjad.",
           words: [
-            { w: "Apel", e: "🍎" },
-            { w: "Ayam", e: "🐔" },
-            { w: "Api", e: "🔥" },
+            { w: "Apel", e: "🍎", s: "A-pel" },
+            { w: "Ayam", e: "🐔", s: "A-yam" },
+            { w: "Api", e: "🔥", s: "A-pi" },
+            { w: "Air", e: "💧", s: "A-ir" },
+            { w: "Anjing", e: "🐶", s: "An-jing" },
+            { w: "Arang", e: "🪵", s: "A-rang" },
           ],
         },
         B: {
           desc: "Huruf B diucapkan Be.",
           words: [
-            { w: "Buku", e: "📚" },
-            { w: "Bola", e: "⚽" },
-            { w: "Bunga", e: "🌸" },
+            { w: "Buku", e: "📚", s: "Bu-ku" },
+            { w: "Bola", e: "⚽", s: "Bo-la" },
+            { w: "Bunga", e: "🌸", s: "Bu-nga" },
+            { w: "Bintang", e: "⭐", s: "Bing-tang" },
+            { w: "Balon", e: "🎈", s: "Ba-lon" },
+            { w: "Baju", e: "👕", s: "Ba-ju" },
           ],
         },
         C: {
           desc: "Huruf C diucapkan Ce.",
           words: [
-            { w: "Cicak", e: "🦎" },
-            { w: "Cincin", e: "💍" },
-            { w: "Cabe", e: "🌶️" },
+            { w: "Cicak", e: "🦎", s: "Ci-cak" },
+            { w: "Cincin", e: "💍", s: "Cin-cin" },
+            { w: "Cabe", e: "🌶️", s: "Ca-be" },
+            { w: "Cubit", e: "🧁", s: "Cu-bit" },
+            { w: "Cermin", e: "🪞", s: "Cer-min" },
+            { w: "Cangkir", e: "☕", s: "cang-kir" },
           ],
         },
         D: {
           desc: "Huruf D diucapkan De.",
           words: [
-            { w: "Domba", e: "🐑" },
-            { w: "Duku", e: "🍇" },
-            { w: "Dadu", e: "🎲" },
+            { w: "Domba", e: "🐑", s: "Dom-ba" },
+            { w: "Duku", e: "🍇", s: "Du-ku" },
+            { w: "Dadu", e: "🎲", s: "Da-du" },
+            { w: "Dapur", e: "🍳", s: "Da-pur" },
+            { w: "Delima", e: "🍈", s: "De-li-ma" },
+            { w: "Diskon", e: "🏷️", s: "Dis-kon" },
           ],
         },
         E: {
           desc: "Huruf E diucapkan E.",
           words: [
-            { w: "Elang", e: "🦅" },
-            { w: "Es", e: "🧊" },
-            { w: "Ember", e: "🪣" },
+            { w: "Elang", e: "🦅", s: "E-lang" },
+            { w: "Es", e: "🧊", s: "es" },
+            { w: "Ember", e: "🔥", s: "Em-ber" },
+            { w: "Email", e: "✉️", s: "E-mail" },
+            { w: "Ekor", e: "🐕", s: "e-kor" },
+            { w: "Ekskul", e: "🏫", s: "eks-kul" },
           ],
         },
         F: {
           desc: "Huruf F diucapkan Ef.",
           words: [
-            { w: "Foto", e: "📷" },
-            { w: "Film", e: "🎬" },
-            { w: "Fajar", e: "🌅" },
+            { w: "Foto", e: "📷", s: "Fo-to" },
+            { w: "Film", e: "🎬", s: "film" },
+            { w: "Fajar", e: "🌅", s: "Fa-jar" },
+            { w: "Farma", e: "🐄", s: "Far-ma" },
+            { w: "Feri", e: "⛴️", s: "Fe-ri" },
+            { w: "Fotokopi", e: "📄", s: "Fo-to-ko-pi" },
           ],
         },
         G: {
           desc: "Huruf G diucapkan Ge.",
           words: [
-            { w: "Gajah", e: "🐘" },
-            { w: "Gitar", e: "🎸" },
-            { w: "Guling", e: "🛏️" },
+            { w: "Gajah", e: "🐘", s: "Ga-jah" },
+            { w: "Gitar", e: "🎸", s: "Gi-tar" },
+            { w: "Guling", e: "🛏️", s: "Gu-ling" },
+            { w: "Gas", e: "⛽", s: "gas" },
+            { w: "Gudeg", e: "🍲", s: "Gu-deg" },
+            { w: "Garuda", e: "🕊️", s: "Ga-ru-da" },
           ],
         },
         H: {
           desc: "Huruf H diucapkan Ha.",
           words: [
-            { w: "Harimau", e: "🐯" },
-            { w: "Hujan", e: "🌧️" },
-            { w: "Hari", e: "☀️" },
+            { w: "Harimau", e: "🐯", s: "Ha-ri-mau" },
+            { w: "Hujan", e: "🌧️", s: "Hu-jan" },
+            { w: "Hari", e: "☀️", s: "Ha-ri" },
+            { w: "Handuk", e: "🧻", s: "Han-duk" },
+            { w: "Hijau", e: "🟢", s: "Hi-jau" },
+            { w: "Hotdog", e: "🌭", s: "Hot-dog" },
           ],
         },
         I: {
           desc: "Huruf I diucapkan I.",
           words: [
-            { w: "Ikan", e: "🐟" },
-            { w: "Ibu", e: "👩" },
-            { w: "Indah", e: "🌈" },
+            { w: "Ikan", e: "🐟", s: "I-kan" },
+            { w: "Ibu", e: "👩", s: "I-bu" },
+            { w: "Indah", e: "🌈", s: "In-dah" },
+            { w: "Ice Cream", e: "🍦", s: "ais-krim" },
+            { w: "Imut", e: "🥰", s: "I-mut" },
+            { w: "Itik", e: "🦆", s: "I-tik" },
           ],
         },
         J: {
           desc: "Huruf J diucapkan Je.",
           words: [
-            { w: "Jerapah", e: "🦒" },
-            { w: "Jagung", e: "🌽" },
-            { w: "Jalan", e: "🛣️" },
+            { w: "Jerapah", e: "🦒", s: "Je-ra-pah" },
+            { w: "Jagung", e: "🌽", s: "Ja-gung" },
+            { w: "Jalan", e: "🛣️", s: "Ja-lan" },
+            { w: "Jangkrik", e: "🦗", s: "Jang-krik" },
+            { w: "Jam", e: "⌚", s: "jam" },
+            { w: "Jeruk", e: "🍊", s: "Je-ruk" },
           ],
         },
         K: {
           desc: "Huruf K diucapkan Ka.",
           words: [
-            { w: "Kucing", e: "🐱" },
-            { w: "Kapal", e: "🚢" },
-            { w: "Kuda", e: "🐴" },
+            { w: "Kucing", e: "🐱", s: "Ku-cing" },
+            { w: "Kapal", e: "🚢", s: "Ka-pal" },
+            { w: "Kuda", e: "🐴", s: "Ku-da" },
+            { w: "Katak", e: "🐸", s: "Ka-tak" },
+            { w: "Kukis", e: "🍪", s: "Ku-kis" },
+            { w: "Kereta", e: "🚂", s: "Ke-re-ta" },
           ],
         },
         L: {
           desc: "Huruf L diucapkan El.",
           words: [
-            { w: "Lalat", e: "🪰" },
-            { w: "Laut", e: "🌊" },
-            { w: "Lampu", e: "💡" },
+            { w: "Lalat", e: "🪰", s: "La-lat" },
+            { w: "Laut", e: "🌊", s: "laut" },
+            { w: "Lampu", e: "💡", s: "Lam-pu" },
+            { w: "Layangan", e: "🪁", s: "La-ya-ngan" },
+            { w: "Lembu", e: "🐄", s: "Lem-bu" },
+            { w: "Lilin", e: "🕯️", s: "Li-lin" },
           ],
         },
         M: {
           desc: "Huruf M diucapkan Em.",
           words: [
-            { w: "Matahari", e: "☀️" },
-            { w: "Mobil", e: "🚗" },
-            { w: "Melon", e: "🍈" },
+            { w: "Matahari", e: "☀️", s: "Ma-ta-ha-ri" },
+            { w: "Mobil", e: "🚗", s: "Mo-bil" },
+            { w: "Melon", e: "🍈", s: "Me-lon" },
+            { w: "Mawar", e: "🌹", s: "Ma-war" },
+            { w: "Mie", e: "🍜", s: "mie" },
+            { w: "Musik", e: "🎵", s: "Mu-sik" },
           ],
         },
         N: {
           desc: "Huruf N diucapkan En.",
           words: [
-            { w: "Nasi", e: "🍚" },
-            { w: "Nyamuk", e: "🦟" },
-            { w: "Nanas", e: "🍍" },
+            { w: "Nasi", e: "🍚", s: "Na-si" },
+            { w: "Nyamuk", e: "🦟", s: "Nya-muk" },
+            { w: "Nanas", e: "🍍", s: "Na-nas" },
+            { w: "Naga", e: "🐉", s: "Na-ga" },
+            { w: "Nenek", e: "👵", s: "Ne-nek" },
+            { w: "Nilai", e: "💯", s: "Ni-lai" },
           ],
         },
         O: {
           desc: "Huruf O diucapkan O.",
           words: [
-            { w: "Orang", e: "👤" },
-            { w: "Obat", e: "💊" },
-            { w: "Ombak", e: "🌊" },
+            { w: "Orang", e: "👤", s: "O-rang" },
+            { w: "Obat", e: "💊", s: "O-bat" },
+            { w: "Ombak", e: "🌊", s: "Om-bak" },
+            { w: "Owa", e: "🦉", s: "O-wa" },
+            { w: "Oranye", e: "🍊", s: "O-ran-ye" },
+            { w: "Oke", e: "👌", s: "o-ke" },
           ],
         },
         P: {
           desc: "Huruf P diucapkan Pe.",
           words: [
-            { w: "Pensil", e: "✏️" },
-            { w: "Panda", e: "🐼" },
-            { w: "Pisang", e: "🍌" },
+            { w: "Pensil", e: "✏️", s: "Pen-sil" },
+            { w: "Panda", e: "🐼", s: "Pan-da" },
+            { w: "Pisang", e: "🍌", s: "Pi-sang" },
+            { w: "Payung", e: "☂️", s: "Pa-yung" },
+            { w: "Padi", e: "🌾", s: "Pa-di" },
+            { w: "Puzzle", e: "🧩", s: "Pu-zel" },
           ],
         },
         Q: {
           desc: "Huruf Q diucapkan Ki.",
           words: [
-            { w: "Quiz", e: "❓" },
-            { w: "Quran", e: "📖" },
-            { w: "Qatar", e: "🌍" },
+            { w: "Quiz", e: "❓", s: "quiz" },
+            { w: "Quran", e: "📖", s: "Qu-ran" },
+            { w: "Qurban", e: "🐑", s: "Qur-ban" },
+            { w: "Qori", e: "🎤", s: "Qo-ri" },
+            { w: "Qatar", e: "🌍", s: "Qa-tar" },
+            { w: "Queen", e: "👑", s: "ku-in" },
           ],
         },
         R: {
           desc: "Huruf R diucapkan Er.",
           words: [
-            { w: "Rusa", e: "🦌" },
-            { w: "Rumah", e: "🏠" },
-            { w: "Roti", e: "🍞" },
+            { w: "Rusa", e: "🦌", s: "Ru-sa" },
+            { w: "Rumah", e: "🏠", s: "Ru-mah" },
+            { w: "Roti", e: "🍞", s: "Ro-ti" },
+            { w: "Rambut", e: "💇", s: "Ram-but" },
+            { w: "Rak", e: "🗄️", s: "rak" },
+            { w: "Roda", e: "⚙️", s: "Ro-da" },
           ],
         },
         S: {
           desc: "Huruf S diucapkan Es.",
           words: [
-            { w: "Singa", e: "🦁" },
-            { w: "Susu", e: "🥛" },
-            { w: "Semut", e: "🐜" },
+            { w: "Singa", e: "🦁", s: "Sin-ga" },
+            { w: "Susu", e: "🥛", s: "Su-su" },
+            { w: "Semut", e: "🐜", s: "Se-mut" },
+            { w: "Sapu", e: "🧹", s: "Sa-pu" },
+            { w: "Sepeda", e: "🚲", s: "Se-pe-da" },
+            { w: "Sawah", e: "🌾", s: "Sa-wah" },
           ],
         },
         T: {
           desc: "Huruf T diucapkan Te.",
           words: [
-            { w: "Tikus", e: "🐭" },
-            { w: "Telur", e: "🥚" },
-            { w: "Topi", e: "🎩" },
+            { w: "Tikus", e: "🐭", s: "Ti-kus" },
+            { w: "Telur", e: "🥚", s: "Te-lur" },
+            { w: "Topi", e: "🎩", s: "To-pi" },
+            { w: "Tomat", e: "🍅", s: "To-mat" },
+            { w: "Tangan", e: "✋", s: "Ta-ngan" },
+            { w: "Tari", e: "💃", s: "Ta-ri" },
           ],
         },
         U: {
           desc: "Huruf U diucapkan U.",
           words: [
-            { w: "Ulat", e: "🐛" },
-            { w: "Ular", e: "🐍" },
-            { w: "Ubur-ubur", e: "🪼" },
+            { w: "Ulat", e: "🐛", s: "U-lat" },
+            { w: "Ular", e: "🐍", s: "U-lar" },
+            { w: "Ubur-ubur", e: "🪼", s: "U-bur-u-bur" },
+            { w: "Ungu", e: "🟣", s: "Un-gu" },
+            { w: "Uji", e: "🧪", s: "U-ji" },
+            { w: "Usaha", e: "💪", s: "U-sa-ha" },
           ],
         },
         V: {
           desc: "Huruf V diucapkan Fe.",
           words: [
-            { w: "Vitamin", e: "💊" },
-            { w: "Vaksin", e: "💉" },
-            { w: "Vokal", e: "🎤" },
+            { w: "Vitamin", e: "💊", s: "Vi-ta-min" },
+            { w: "Vaksin", e: "💉", s: "Vak-sin" },
+            { w: "Vokal", e: "🎤", s: "Vo-kal" },
+            { w: "Voli", e: "🏐", s: "Vo-li" },
+            { w: "Vespa", e: "🛵", s: "Ves-pa" },
+            { w: "Vase", e: "🌸", s: "va-se" },
           ],
         },
         W: {
           desc: "Huruf W diucapkan We.",
           words: [
-            { w: "Wortel", e: "🥕" },
-            { w: "Wayang", e: "🎭" },
-            { w: "Warna", e: "🎨" },
+            { w: "Wortel", e: "🥕", s: "Wor-tel" },
+            { w: "Wayang", e: "🎭", s: "Wa-yang" },
+            { w: "Warna", e: "🎨", s: "War-na" },
+            { w: "Wahana", e: "🚀", s: "Wa-ha-na" },
+            { w: "Walet", e: "🐦", s: "Wa-let" },
+            { w: "Wangi", e: "🌺", s: "Wa-ngi" },
           ],
         },
         X: {
           desc: "Huruf X diucapkan Ex.",
           words: [
-            { w: "X-ray", e: "🩻" },
-            { w: "Xilofon", e: "🎵" },
-            { w: "Xenon", e: "⚡" },
+            { w: "X-ray", e: "🩻", s: "eks-rei" },
+            { w: "Xilofon", e: "🎵", s: "Ksi-lo-fon" },
+            { w: "Xenon", e: "⚡", s: "Ksi-non" },
+            { w: "Xerox", e: "📄", s: "Ek-se-roks" },
+            { w: "Xmas", e: "🎄", s: "Eks-mas" },
+            { w: "Xavier", e: "👦", s: "Ek-sa-vier" },
           ],
         },
         Y: {
           desc: "Huruf Y diucapkan Ye.",
           words: [
-            { w: "Yogurt", e: "🥛" },
-            { w: "Yoyo", e: "🪀" },
-            { w: "Yakin", e: "✅" },
+            { w: "Yogurt", e: "🥛", s: "Yo-gurt" },
+            { w: "Yoyo", e: "🪀", s: "Yo-yo" },
+            { w: "Yakin", e: "✅", s: "Ya-kin" },
+            { w: "Yuyu", e: "🐒", s: "Yu-yu" },
+            { w: "Yodium", e: "🧪", s: "Yo-di-um" },
+            { w: "Yuhu", e: "🎉", s: "Yu-hu" },
           ],
         },
         Z: {
           desc: "Huruf Z diucapkan Zet.",
           words: [
-            { w: "Zebra", e: "🦓" },
-            { w: "Zakat", e: "🕌" },
-            { w: "Zombie", e: "🧟" },
+            { w: "Zebra", e: "🦓", s: "Ze-bra" },
+            { w: "Zakat", e: "🕌", s: "Za-kat" },
+            { w: "Zombie", e: "🧟", s: "Zom-bi" },
+            { w: "Zigzag", e: "➿", s: "Zig-zag" },
+            { w: "Zonk", e: "😵", s: "zonk" },
+            { w: "Zumba", e: "🕺", s: "Zum-ba" },
           ],
         },
       };
@@ -2535,6 +2761,7 @@
         "#2D2D2D",
       ];
       var traceAnimTimer = null;
+      var seqToken = 0;
 
       // ===================== HELPERS =====================
       function getPujian(arr) {
@@ -2820,23 +3047,101 @@
       }
 
       // ===================== SPEAK ACTIONS =====================
+      // Jalankan daftar teks satu per satu, panggil onStep(i) sebelum tiap teks.
+      // Tiap aksi baru membatalkan rantai sebelumnya lewat seqToken.
+      function speakSeq(items, onStep, onDone, gap) {
+        var my = ++seqToken;
+        var i = 0;
+        (function next() {
+          if (my !== seqToken) return;
+          if (i >= items.length) {
+            if (onDone) onDone();
+            return;
+          }
+          var idx = i++;
+          if (onStep) onStep(idx);
+          var fired = false;
+          speak(items[idx], 0.88, function () {
+            if (fired || my !== seqToken) return;
+            fired = true;
+            setTimeout(next, gap == null ? 280 : gap);
+          });
+        })();
+      }
+      // Nyalakan hanya satu pil suku kata, lalu ucapkan isinya
+      function speakSyllable(syl, pill) {
+        seqToken++;
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+        clearAllWordSpeaking();
+        pill.classList.add("active");
+        var keep = pill;
+        speak(syl, 0.72, function () {
+          keep.classList.remove("active");
+        });
+      }
+      // Ucapkan satu kartu kata: tiap suku kata menyala bergantian, lalu kata utuh
+      function speakWordVisual(word, syls, card) {
+        var items = [];
+        if (syls && syls.length) items = syls.slice();
+        items.push(word);
+        var keep = card;
+        speakSeq(
+          items,
+          function (idx) {
+            var pills = keep.querySelectorAll(".syl-pill");
+            for (var k = 0; k < pills.length; k++)
+              pills[k].classList.toggle("active", k === idx);
+          },
+          function () {
+            clearWordSpeaking(keep);
+          },
+          220,
+        );
+      }
+      function clearWordSpeaking(card) {
+        if (!card) return;
+        card.classList.remove("speaking");
+        card.querySelectorAll(".syl-pill.active").forEach(function (p) {
+          p.classList.remove("active");
+        });
+      }
+      function clearAllWordSpeaking() {
+        document.querySelectorAll(".word-card").forEach(clearWordSpeaking);
+      }
+
+      // Huruf lalu seluruh kata contoh, kartu ikut menyala satu per satu
       function speakLetter() {
         var btn = document.getElementById("main-speak-btn");
+        var cards = document.querySelectorAll("#word-examples .word-card");
+        var words = LETTER_DATA[currentLetter].words;
         btn.classList.add("speaking");
-        // FIX #1: Cukup "Huruf A, contoh kata: Apel, Ayam, Api"
-        var data = LETTER_DATA[currentLetter];
-        var contoh = data.words
-          .map(function (w) {
-            return w.w;
-          })
-          .join(", ");
-        var text = "Huruf " + currentLetter + ". Contoh kata: " + contoh;
-        speak(text, 0.88, function () {
-          btn.classList.remove("speaking");
+        clearAllWordSpeaking();
+        var items = ["Huruf " + currentLetter + ". Contoh kata:"];
+        words.forEach(function (w) {
+          items.push(w.w);
         });
+        var keep = btn;
+        speakSeq(
+          items,
+          function (idx) {
+            clearAllWordSpeaking();
+            var card = cards[idx - 1];
+            if (card) {
+              card.classList.add("speaking");
+              card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+          },
+          function () {
+            keep.classList.remove("speaking");
+            clearAllWordSpeaking();
+          },
+          300,
+        );
         setTimeout(function () {
-          btn.classList.remove("speaking");
-        }, 5000);
+          if (btn.classList.contains("speaking")) btn.classList.remove("speaking");
+        }, words.length * 2200 + 3000);
       }
 
       function speakNumber() {
@@ -2891,19 +3196,59 @@
           letter.toLowerCase();
         document.getElementById("detail-title").textContent = "Huruf " + letter;
         document.getElementById("detail-desc").textContent = data.desc;
+        document.getElementById("word-examples-title").textContent =
+          "🎧 " + data.words.length + " Kata yang Dimulai dengan Huruf " + letter;
         var we = document.getElementById("word-examples");
         we.innerHTML = "";
+        clearAllWordSpeaking();
         data.words.forEach(function (w) {
-          var chip = document.createElement("div");
-          chip.className = "word-chip";
-          chip.innerHTML =
-            '<span style="font-size:1.3rem">' + w.e + "</span> " + w.w;
-          (function (ww) {
-            chip.onclick = function () {
-              speakWord(ww);
+          var syls = (w.s || w.w).split("-");
+          var card = document.createElement("div");
+          card.className = "word-card";
+
+          var emo = document.createElement("span");
+          emo.className = "wc-emoji";
+          emo.textContent = w.e;
+          card.appendChild(emo);
+
+          var wordEl = document.createElement("div");
+          wordEl.className = "wc-word";
+          wordEl.textContent = w.w;
+          card.appendChild(wordEl);
+
+          var row = document.createElement("div");
+          row.className = "wc-syl-row";
+          syls.forEach(function (syl) {
+            var pill = document.createElement("span");
+            pill.className = "syl-pill";
+            pill.textContent = syl;
+            (function (sp) {
+              pill.onclick = function (e) {
+                e.stopPropagation();
+                speakSyllable(sp, pill);
+              };
+            })(syl);
+            row.appendChild(pill);
+          });
+          card.appendChild(row);
+
+          var btn = document.createElement("button");
+          btn.className = "wc-speak-btn";
+          btn.type = "button";
+          btn.textContent = "🔊 Dengar";
+          (function (ww, ss, cc) {
+            var play = function (e) {
+              if (e) e.stopPropagation();
+              clearAllWordSpeaking();
+              cc.classList.add("speaking");
+              speakWordVisual(ww, ss, cc);
             };
-          })(w.w);
-          we.appendChild(chip);
+            btn.onclick = play;
+            card.onclick = play;
+          })(w.w, syls, card);
+          card.appendChild(btn);
+
+          we.appendChild(card);
         });
         document.getElementById("letter-detail").classList.add("show");
         setTimeout(function () {
@@ -2914,7 +3259,10 @@
         setTimeout(function () {
           animateLetterTrace(letter);
         }, 200);
+        // Pengumuman otomatis dibatalkan bila user sudah menekan sesuatu
+        var mySeq = ++seqToken;
         setTimeout(function () {
+          if (mySeq !== seqToken) return;
           speak("Huruf " + letter, 0.9);
         }, 400);
       }
